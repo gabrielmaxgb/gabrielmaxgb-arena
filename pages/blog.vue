@@ -76,7 +76,7 @@ useHead(() => ({
 		<MainSection compact solo :show-index="false">
 			<header class="section-header section-header--compact section-header--solo">
 				<p class="section-eyebrow">{{ $t("blog.eyebrow") }}</p>
-				<h1 class="display-title !text-[clamp(2.5rem,7vw,4.25rem)]">
+				<h1 class="display-title !text-[clamp(3.5rem,12vw,9rem)]">
 					{{ $t("blog.pageTitle") }}
 				</h1>
 				<p class="prose-muted mt-3 max-w-lg">

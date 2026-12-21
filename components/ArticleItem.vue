@@ -45,7 +45,7 @@ const displayIndex = computed(() =>
 
 		<div class="flex flex-col min-w-0 flex-1 gap-2.5">
 			<h3
-				class="text-lg md:text-[1.25rem] font-medium text-[var(--color-parchment)] leading-snug tracking-tight group-hover:text-[var(--color-accent)] transition-colors duration-300"
+				class="article-title font-medium text-[var(--color-parchment)] leading-snug tracking-tight group-hover:text-[var(--color-accent)] transition-colors duration-300"
 			>
 				{{ title }}
 			</h3>

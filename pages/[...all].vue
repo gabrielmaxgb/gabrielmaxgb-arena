@@ -11,7 +11,7 @@ useHead(() => ({
 			:show-index="false"
 		>
 			<p class="section-eyebrow mb-6">404</p>
-			<h1 class="display-title !text-[clamp(2.5rem,7vw,4.5rem)] max-w-lg mb-8">
+			<h1 class="display-title !text-[clamp(3.5rem,11vw,9rem)] mb-8">
 				{{ $t("notFound.title") }}
 			</h1>
 			<p class="prose-muted mb-12 max-w-md">

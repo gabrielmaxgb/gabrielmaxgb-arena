@@ -63,72 +63,75 @@ function jobKey(index: number, field: "Period" | "Title" | "Description") {
 
 <template>
 	<div class="page-home">
-		<MainContainer>
+		<MainContainer class="page-home__hero-wrap">
 			<MainSection
-				class="hero-block section--silent flex flex-col justify-center min-h-[72vh] md:min-h-[78vh]"
+				class="hero-block section--silent"
 				:data-edition="$t('index.heroEdition')"
 				:show-index="false"
 			>
-				<div class="flex flex-col min-w-0 max-w-2xl">
-					<p class="hero-fade hero-role mb-8">
+				<div class="hero-block__top hero-fade">
+					<p class="hero-role">
 						{{ $t("index.heroRole") }}
 					</p>
+					<p class="hero-edition meta-text">
+						{{ $t("index.heroEdition") }}
+					</p>
+				</div>
 
-					<div class="hero-fade hero-delay-1">
-						<h1 class="display-title">
-							{{ $t("index.heroRealName") }}
-						</h1>
-						<p class="hero-real-name mt-4">
-							{{ $t("index.heroName") }}
+				<div class="hero-block__name hero-fade hero-delay-1">
+					<h1 class="display-title">
+						<span class="display-title__line">{{ $t("index.heroRealName").split(" ")[0] }}</span>
+						<span class="display-title__line display-title__line--offset">{{ $t("index.heroRealName").split(" ").slice(1).join(" ") }}</span>
+					</h1>
+					<p class="hero-real-name">
+						{{ $t("index.heroName") }}
+					</p>
+				</div>
+
+				<div class="hero-block__bottom">
+					<div class="hero-fade hero-delay-2">
+						<p class="lead-text">
+							{{ $t("index.heroHeadline") }}
+						</p>
+						<p class="prose-muted mt-5 max-w-md">
+							{{ $t("index.heroSupport") }}
 						</p>
 					</div>
 
-					<p class="hero-fade hero-delay-2 mt-12 lead-text">
-						{{ $t("index.heroHeadline") }}
-					</p>
-
-					<p class="hero-fade hero-delay-3 mt-6 prose-muted text-base max-w-md">
-						{{ $t("index.heroSupport") }}
-					</p>
-
-					<div
-						class="hero-fade hero-delay-4 mt-14 flex flex-wrap items-center gap-x-5 gap-y-4"
-					>
-						<a href="mailto:gmaxgomes@gmail.com" class="btn-primary">
-							{{ $t("index.ctaEmail") }}
-						</a>
-						<a
-							href="https://www.linkedin.com/in/gabrielmaxgb/"
-							target="_blank"
-							rel="noopener noreferrer"
-							class="btn-ghost"
-						>
-							linkedin
-						</a>
-					</div>
-
-					<div
-						class="hero-fade hero-delay-5 mt-16 meta-text flex flex-wrap items-center gap-x-3 gap-y-2"
-					>
-						<a
-							target="_blank"
-							rel="noopener noreferrer"
-							href="https://www.google.com/maps/place/Bras%C3%ADlia+-+DF/@-15.7756577,-48.1267645,137253m/data=!3m2!1e3!4b1!4m6!3m5!1s0x935a3d18e45b91a3:0x24e8d3620bd85d7f!8m2!3d-15.7975174!4d-47.8918881!16s%2Fg%2F1ypvssh2c?entry=ttu&g_ep=EgoyMDI1MDUyOC4wIKXMDSoASAFQAw%3D%3D"
-							class="hover:text-[var(--color-cream-muted)] transition-colors"
-						>
-							{{ $t("index.intro10") }}
-						</a>
-						<span aria-hidden="true">·</span>
-						<span
-							v-for="(item, index) in badgeItems"
-							:key="index"
-							class="contents"
-						>
-							<span>{{ item.label }}</span>
-							<span v-if="index < badgeItems.length - 1" aria-hidden="true"
-								>·</span
+					<div class="hero-block__actions hero-fade hero-delay-4">
+						<div class="flex flex-wrap items-center gap-x-5 gap-y-4">
+							<a href="mailto:gmaxgomes@gmail.com" class="btn-primary">
+								{{ $t("index.ctaEmail") }}
+							</a>
+							<a
+								href="https://www.linkedin.com/in/gabrielmaxgb/"
+								target="_blank"
+								rel="noopener noreferrer"
+								class="btn-ghost"
 							>
-						</span>
+								linkedin
+							</a>
+						</div>
+
+						<div class="meta-text mt-8 flex flex-wrap items-center gap-x-3 gap-y-2">
+							<a
+								target="_blank"
+								rel="noopener noreferrer"
+								href="https://www.google.com/maps/place/Bras%C3%ADlia+-+DF/@-15.7756577,-48.1267645,137253m/data=!3m2!1e3!4b1!4m6!3m5!1s0x935a3d18e45b91a3:0x24e8d3620bd85d7f!8m2!3d-15.7975174!4d-47.8918881!16s%2Fg%2F1ypvssh2c?entry=ttu&g_ep=EgoyMDI1MDUyOC4wIKXMDSoASAFQAw%3D%3D"
+								class="hover:text-[var(--color-cream-muted)] transition-colors"
+							>
+								{{ $t("index.intro10") }}
+							</a>
+							<span aria-hidden="true">·</span>
+							<span
+								v-for="(item, index) in badgeItems"
+								:key="index"
+								class="contents"
+							>
+								<span>{{ item.label }}</span>
+								<span v-if="index < badgeItems.length - 1" aria-hidden="true">·</span>
+							</span>
+						</div>
 					</div>
 				</div>
 			</MainSection>
@@ -138,116 +141,164 @@ function jobKey(index: number, field: "Period" | "Title" | "Description") {
 
 		<div class="page-home__rest">
 			<MainContainer>
-			<MainSection
-				class="about-section"
-				:style="{ '--about-bg': `url(${profileImage})` }"
-				:eyebrow="$t('index.aboutEyebrow')"
-				:title="$t('index.aboutTitle')"
-			>
-				<div class="about-section__copy prose-muted">
-					<p>{{ $t("index.intro5") }}</p>
-					<p>
-						{{ $t("index.introPhoto") }}
-						<a
-							href="https://www.maxdecoyer.com/"
-							target="_blank"
-							rel="noopener noreferrer"
-							class="prose-link"
-						>
-							{{ $t("index.introPhotoName") }}
-						</a>
-						.
-					</p>
-					<p>
-						{{ $t("index.intro6") }}
-						<NuxtLink to="/blog" class="prose-link">
+				<MainSection
+					class="about-section"
+					:eyebrow="$t('index.aboutEyebrow')"
+					:title="$t('index.aboutTitle')"
+				>
+					<div class="about-section__layout">
+						<figure class="about-section__portrait">
+							<img
+								:src="profileImage"
+								:alt="$t('index.profileAlt')"
+								class="about-section__image"
+								width="682"
+								height="1024"
+								loading="lazy"
+							/>
+							<figcaption class="about-section__caption meta-text">
+								Gabriel Max · Brasília
+							</figcaption>
+						</figure>
+
+						<div class="about-section__copy prose-muted">
+							<p class="about-section__lead">{{ $t("index.intro5") }}</p>
+							<p>
+								{{ $t("index.introPhoto") }}
+								<a
+									href="https://www.maxdecoyer.com/"
+									target="_blank"
+									rel="noopener noreferrer"
+									class="prose-link"
+								>
+									{{ $t("index.introPhotoName") }}
+								</a>
+								.
+							</p>
+							<p>
+								{{ $t("index.intro6") }}
+						<NuxtLink to="/blog" class="prose-link whitespace-nowrap">
 							{{ $t("index.intro7") }}
 						</NuxtLink>
-						.
-					</p>
-				</div>
-			</MainSection>
-
-			<MainSection :eyebrow="$t('index.purposeEyebrow')" :title="$t('index.purposeTitle')">
-				<blockquote class="pull-quote">
-					{{ $t("index.purpose") }}
-				</blockquote>
-			</MainSection>
-
-			<MainSection :eyebrow="$t('index.pushingEyebrow')" :title="$t('index.pushingTitle')">
-				<ul class="editorial-list">
-					<li v-for="item in currentWork" :key="item.name">
-						<a
-							v-if="item.active"
-							:href="item.href"
-							target="_blank"
-							rel="noopener noreferrer"
-							class="list-row group"
-						>
-							<span class="status-dot status-dot--live" aria-hidden="true" />
-							<span
-								class="flex-1 font-medium text-[var(--color-parchment)] group-hover:text-[var(--color-accent)] transition-colors duration-300"
-							>
-								{{ item.name }}
-							</span>
-							<UIcon
-								name="mdi:arrow-top-right"
-								class="size-4 text-[var(--color-parchment-faint)] group-hover:text-[var(--color-accent)] transition-all shrink-0"
-							/>
-						</a>
-						<div
-							v-else
-							class="list-row opacity-45 cursor-default"
-						>
-							<span class="status-dot status-dot--idle" aria-hidden="true" />
-							<span class="flex-1 font-medium text-[var(--color-parchment-muted)]">{{
-								item.name
-							}}</span>
-							<span class="meta-text uppercase tracking-[0.18em]">
-								{{ $t("index.comingSoon") }}
-							</span>
+								.
+							</p>
 						</div>
-					</li>
-				</ul>
-			</MainSection>
+					</div>
+				</MainSection>
 
-			<MainSection :eyebrow="$t('index.journeyEyebrow')" :title="$t('index.journeyTitle')">
-				<div class="flex flex-col gap-6 prose-muted mb-16">
-					<p>{{ $t("index.journey1") }}</p>
-					<p>{{ $t("index.journey2") }}</p>
-					<p>
-						{{ $t("index.journey3") }}
-						<a
-							href="https://www.linkedin.com/in/gabrielmaxgb/"
-							class="prose-link"
-							target="_blank"
-							rel="noopener noreferrer"
-							>{{ $t("index.journey4") }}</a
-						>{{ $t("index.journeyProfile") }}
-					</p>
-				</div>
+				<MainSection
+					class="purpose-section"
+					:eyebrow="$t('index.purposeEyebrow')"
+					:title="$t('index.purposeTitle')"
+				>
+					<blockquote class="pull-quote">
+						{{ $t("index.purpose") }}
+					</blockquote>
+				</MainSection>
 
-				<p class="section-eyebrow mb-10">{{ $t("index.briefSummary") }}</p>
+				<MainSection
+					class="current-section"
+					:eyebrow="$t('index.pushingEyebrow')"
+					:title="$t('index.pushingTitle')"
+				>
+					<ul class="editorial-list current-list">
+						<li v-for="(item, index) in currentWork" :key="item.name">
+							<a
+								v-if="item.active"
+								:href="item.href"
+								target="_blank"
+								rel="noopener noreferrer"
+								class="list-row group"
+							>
+								<span class="list-index" aria-hidden="true">
+									{{ String(index + 1).padStart(2, "0") }}
+								</span>
+								<span class="status-dot status-dot--live" aria-hidden="true" />
+								<span class="current-list__name group-hover:text-[var(--color-accent)]">
+									{{ item.name }}
+								</span>
+								<UIcon
+									name="mdi:arrow-top-right"
+									class="size-6 text-[var(--color-parchment-faint)] group-hover:text-[var(--color-accent)] transition-all shrink-0"
+								/>
+							</a>
+							<div
+								v-else
+								class="list-row opacity-45 cursor-default"
+							>
+								<span class="list-index" aria-hidden="true">
+									{{ String(index + 1).padStart(2, "0") }}
+								</span>
+								<span class="status-dot status-dot--idle" aria-hidden="true" />
+								<span class="current-list__name text-[var(--color-parchment-muted)]">
+									{{ item.name }}
+								</span>
+								<span class="meta-text uppercase tracking-[0.18em]">
+									{{ $t("index.comingSoon") }}
+								</span>
+							</div>
+						</li>
+					</ul>
+				</MainSection>
 
-				<ol class="editorial-timeline">
-					<li
-						v-for="i in journeyCount"
-						:key="i"
-						class="timeline-item"
-					>
-						<span class="timeline-marker" aria-hidden="true" />
-						<p class="meta-text mb-2.5">
-							{{ $t(jobKey(i - 1, "Period")) }}
-						</p>
-						<h3 class="text-base md:text-lg font-medium text-[var(--color-parchment)] mb-2.5 tracking-tight">
-							{{ $t(jobKey(i - 1, "Title")) }}
-						</h3>
-						<p class="prose-muted text-sm md:text-base !max-w-none">
-							{{ $t(jobKey(i - 1, "Description")) }}
-						</p>
-					</li>
-				</ol>
-			</MainSection>
+				<MainSection
+					class="journey-section"
+					:eyebrow="$t('index.journeyEyebrow')"
+					:title="$t('index.journeyTitle')"
+				>
+					<div class="journey-layout">
+						<div class="journey-intro prose-muted">
+							<p>{{ $t("index.journey1") }}</p>
+							<p>{{ $t("index.journey2") }}</p>
+							<p>
+								{{ $t("index.journey3") }}
+								<a
+									href="https://www.linkedin.com/in/gabrielmaxgb/"
+									class="prose-link"
+									target="_blank"
+									rel="noopener noreferrer"
+								>{{ $t("index.journey4") }}</a>{{ $t("index.journeyProfile") }}
+							</p>
+						</div>
+
+						<div class="journey-roles">
+							<p class="section-eyebrow mb-8">{{ $t("index.briefSummary") }}</p>
+
+							<ol class="editorial-timeline">
+								<li
+									v-for="i in journeyCount"
+									:key="i"
+									class="timeline-item"
+								>
+									<span class="timeline-marker" aria-hidden="true" />
+									<p class="meta-text timeline-item__period">
+										{{ $t(jobKey(i - 1, "Period")) }}
+									</p>
+									<div class="timeline-item__body">
+										<h3 class="timeline-item__title">
+											{{ $t(jobKey(i - 1, "Title")) }}
+										</h3>
+										<p class="prose-muted timeline-item__desc">
+											{{ $t(jobKey(i - 1, "Description")) }}
+										</p>
+									</div>
+								</li>
+							</ol>
+						</div>
+					</div>
+				</MainSection>
+
+				<section class="contact-band section--silent" aria-label="Contact">
+					<p class="section-eyebrow">contact</p>
+					<a href="mailto:gmaxgomes@gmail.com" class="contact-band__link">
+						<span>{{ $t("index.ctaEmail") }}</span>
+						<span aria-hidden="true">↗</span>
+					</a>
+					<div class="contact-band__meta meta-text">
+						<a href="mailto:gmaxgomes@gmail.com">gmaxgomes@gmail.com</a>
+						<span>{{ $t("index.intro10") }}</span>
+					</div>
+				</section>
 			</MainContainer>
 		</div>
 	</div>

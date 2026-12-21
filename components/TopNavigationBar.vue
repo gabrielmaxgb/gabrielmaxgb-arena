@@ -72,7 +72,7 @@ useHead(() => ({
 		class="fixed top-0 inset-x-0 z-50 border-b border-dashed border-[var(--color-rule)] bg-[var(--color-surface)]/80 backdrop-blur-md"
 	>
 		<div
-			class="mx-auto flex w-full max-w-4xl items-center justify-between gap-4 px-6 md:px-8 py-4 md:py-5"
+			class="mx-auto flex w-full max-w-[96rem] items-center justify-between gap-4 px-[var(--page-gutter)] py-4 md:py-5"
 		>
 			<NuxtLink to="/" class="masthead-wordmark shrink-0">
 				{{ $t("nav.wordmark") }}
@@ -85,7 +85,7 @@ useHead(() => ({
 						:to="link.routeName"
 						:aria-label="t(link.labelKey)"
 						:class="[
-							'nav-bracket hidden sm:inline',
+							'nav-bracket',
 							isActive(link.routeName) && 'nav-bracket--active',
 						]"
 					>
