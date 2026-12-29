@@ -59,14 +59,12 @@ const journeyCount = 8;
 /** Projects are parked for now: flip this to bring the section back. */
 const showProjects = false;
 
-/** Digits only, with country and area code: 55 61 9XXXXXXXX. */
-const WHATSAPP = "";
+/** Digits only, with country and area code. */
+const WHATSAPP = "5561992796047";
 const whatsappHref = computed(
 	() =>
 		`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t("index.mentorshipMessage"))}`,
 );
-/** Without a number the link goes nowhere, so visitors never see it. */
-const showWhatsapp = WHATSAPP !== "" || import.meta.dev;
 
 const page = ref<HTMLElement | null>(null);
 useHomeScenes(page);
@@ -212,7 +210,7 @@ function jobKey(index: number, field: "Period" | "Title" | "Description") {
 							{{ $t("index.purpose") }}
 						</blockquote>
 					</div>
-					<div v-if="showWhatsapp" class="purpose-cta">
+					<div class="purpose-cta">
 						<a
 							:href="whatsappHref"
 							target="_blank"
