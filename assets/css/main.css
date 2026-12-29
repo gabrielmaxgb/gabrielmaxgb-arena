@@ -28,10 +28,6 @@
 }
 
 /* —— Base —— */
-html {
-	scroll-behavior: smooth;
-}
-
 body {
 	font-family: var(--font-sans);
 	font-weight: 400;
@@ -313,6 +309,38 @@ body {
 	color: var(--color-flame);
 }
 
+/* The cursor lights the letters like a torch (CursorSpell sets --torch-*).
+   Text-clipped backgrounds stop at the box, and this line-height is tighter
+   than the glyphs, so the box grows and the margins give the space back. */
+.has-torch .display-title {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+}
+
+.has-torch .display-title__line {
+	--ink: var(--color-cream);
+	--heat: calc(var(--torch, 0) * 100%);
+	padding-block: 0.24em;
+	margin-block: -0.24em;
+	padding-right: 0.08em;
+	background-image: radial-gradient(
+		circle clamp(11rem, 24vw, 22rem) at var(--torch-x, 0) var(--torch-y, 0),
+		color-mix(in srgb, #fffbea var(--heat), var(--ink)) 0%,
+		color-mix(in srgb, #ffd48a var(--heat), var(--ink)) 20%,
+		color-mix(in srgb, #ff8a3c var(--heat), var(--ink)) 46%,
+		color-mix(in srgb, var(--color-flame) calc(var(--heat) * 0.55), var(--ink)) 70%,
+		var(--ink) 100%
+	);
+	background-clip: text;
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+}
+
+.has-torch .display-title__line--offset {
+	--ink: var(--color-flame);
+}
+
 .lead-text {
 	font-family: var(--font-serif);
 	font-size: clamp(1.1875rem, 2.2vw, 1.4375rem);
@@ -574,6 +602,19 @@ body {
 	);
 }
 
+/* Burnt part of the fuse, driven by scroll */
+.editorial-timeline::after {
+	content: "";
+	position: absolute;
+	left: 0;
+	top: 0.5rem;
+	bottom: 0.5rem;
+	width: 1px;
+	background: var(--color-flame);
+	transform: scaleY(var(--fuse, 0));
+	transform-origin: top;
+}
+
 .timeline-item {
 	position: relative;
 	padding-left: 2rem;
@@ -593,6 +634,17 @@ body {
 	background: var(--color-surface);
 	border: 1px solid var(--color-flame-muted);
 	transform: rotate(45deg);
+	z-index: 1;
+	transition:
+		background-color 0.3s ease,
+		box-shadow 0.6s ease,
+		transform 0.5s cubic-bezier(0.34, 1.8, 0.5, 1);
+}
+
+.timeline-item.is-lit .timeline-marker {
+	background: var(--color-flame);
+	box-shadow: 0 0 14px rgb(224 99 47 / 0.55);
+	transform: rotate(225deg) scale(1.15);
 }
 
 /* —— Masthead & nav —— */
@@ -620,6 +672,24 @@ body {
 	transition: color 0.2s ease;
 }
 
+@media (max-width: 479px) {
+	.masthead-wordmark {
+		font-size: 1.5rem;
+	}
+
+	.nav-bracket {
+		padding-inline: 0.35rem;
+	}
+
+	.nav-bracket i {
+		display: none;
+	}
+}
+
+.nav-bracket i {
+	font-style: normal;
+}
+
 .nav-bracket:hover,
 .nav-bracket--active {
 	color: var(--color-cream);
@@ -641,8 +711,27 @@ body {
 	transition: color 0.2s ease;
 }
 
+@media (max-width: 479px) {
+	.nav-icon {
+		width: 1.75rem;
+		padding-inline: 0.25rem;
+	}
+}
+
 .nav-icon:hover {
 	color: var(--color-cream);
+}
+
+/* Ember that travels to the current page's link */
+.nav-ember {
+	position: absolute;
+	bottom: -3.5px;
+	left: -3.5px;
+	width: 7px;
+	height: 7px;
+	background: var(--color-flame);
+	box-shadow: 0 0 12px rgb(224 99 47 / 0.6);
+	pointer-events: none;
 }
 
 /* —— Status —— */
@@ -783,6 +872,22 @@ body {
 
 .purpose-section .pull-quote {
 	margin-left: clamp(0rem, 12vw, 12rem);
+}
+
+/* Lined up with the text of the quote */
+.purpose-cta {
+	margin-top: 2.25rem;
+	margin-left: clamp(0rem, 12vw, 12rem);
+	padding-left: calc(clamp(1.5rem, 4vw, 3.5rem) + 2px);
+}
+
+.purpose-cta:focus-within {
+	opacity: 1 !important;
+}
+
+.purpose-cta .iconify {
+	width: 1rem;
+	height: 1rem;
 }
 
 .current-list .list-row {
@@ -988,6 +1093,8 @@ body {
 }
 
 .page-home {
+	/* clip, not hidden: the hero name slides off-screen and sticky must survive */
+	overflow-x: clip;
 	width: 100%;
 	display: block;
 	position: relative;
@@ -1005,8 +1112,8 @@ body {
 	position: relative;
 	display: block;
 	width: 100%;
-	height: calc(var(--projects-count) * 100vh);
-	height: calc(var(--projects-count) * 100dvh);
+	height: calc((var(--projects-count) + var(--projects-lead, 0)) * 100vh);
+	height: calc((var(--projects-count) + var(--projects-lead, 0)) * 100dvh);
 	background: var(--color-surface);
 	z-index: 2;
 }
@@ -1022,7 +1129,7 @@ body {
 	width: 100%;
 	height: 100vh;
 	height: 100dvh;
-	padding: 4.5rem 0 1rem;
+	padding: 7rem 0 1rem;
 	box-sizing: border-box;
 	background: var(--color-surface);
 	overflow: hidden;
@@ -1260,6 +1367,31 @@ body {
 	letter-spacing: 0.12em;
 }
 
+/* 3D version: ThreeScene draws the screens behind the page, glued to these
+   boxes, so everything between them and the canvas has to be see-through */
+.projects-scroll.is-3d,
+.is-3d .projects-scroll__sticky,
+.is-3d .projects-scroll__frame,
+.is-3d .projects-scroll__chrome,
+.is-3d .projects-scroll__media {
+	background: none;
+}
+
+.is-3d .projects-scroll__frame,
+.is-3d .projects-scroll__chrome {
+	border-color: transparent;
+}
+
+.is-3d .projects-scroll__shot {
+	opacity: 0;
+}
+
+.is-3d .projects-scroll__chrome,
+.is-3d .projects-scroll__meta,
+.is-3d .projects-scroll__footer {
+	opacity: var(--reveal, 0);
+}
+
 /* —— Hero —— */
 .hero-block {
 	position: relative;
@@ -1278,49 +1410,60 @@ body {
 	color: var(--color-flame);
 }
 
+/* —— Page portal —— */
+.portal-flame,
+.portal-stage {
+	position: fixed;
+	inset: 0;
+	visibility: hidden;
+}
+
+/* Sits between the page (z 10) and the raised Three.js void (z 20) */
+.portal-flame {
+	z-index: 15;
+	background: var(--color-flame);
+}
+
+.portal-stage {
+	z-index: 25;
+	display: grid;
+	place-items: center;
+	overflow: hidden;
+	pointer-events: none;
+}
+
+.portal-stage__title {
+	font-family: var(--font-display);
+	font-size: clamp(3rem, 13vw, 12rem);
+	font-weight: 800;
+	line-height: 0.82;
+	letter-spacing: -0.055em;
+	color: var(--color-cream);
+}
+
+.portal-stage__line {
+	display: block;
+	width: fit-content;
+	white-space: nowrap;
+	will-change: transform;
+}
+
+.portal-stage--home .portal-stage__line + .portal-stage__line {
+	margin-left: 14vw;
+	color: var(--color-flame);
+}
+
+.portal-stage--trip .portal-stage__title {
+	display: flex;
+	gap: 0.6em;
+	font-family: var(--font-serif);
+	font-weight: 400;
+	line-height: 1;
+	letter-spacing: 0.1em;
+}
+
 /* —— Motion —— */
-@keyframes zine-rise {
-	from {
-		opacity: 0;
-		transform: translateY(22px) rotate(-0.4deg);
-	}
-	to {
-		opacity: 1;
-		transform: translateY(0) rotate(0deg);
-	}
-}
-
-.hero-fade {
-	opacity: 0;
-	animation: zine-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.hero-delay-1 {
-	animation-delay: 0.08s;
-}
-.hero-delay-2 {
-	animation-delay: 0.18s;
-}
-.hero-delay-3 {
-	animation-delay: 0.28s;
-}
-.hero-delay-4 {
-	animation-delay: 0.4s;
-}
-.hero-delay-5 {
-	animation-delay: 0.52s;
-}
-
 @media (prefers-reduced-motion: reduce) {
-	html {
-		scroll-behavior: auto;
-	}
-
-	.hero-fade {
-		opacity: 1;
-		animation: none;
-	}
-
 	.list-row,
 	.btn-primary,
 	.btn-ghost,

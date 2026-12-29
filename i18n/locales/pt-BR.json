@@ -9,6 +9,15 @@
 		"instagram": "Instagram",
 		"trip": "Caminho oculto"
 	},
+	"gate": {
+		"github": { "title": "Meu código mora aqui.", "text": "O que eu publico, commit por commit." },
+		"linkedin": { "title": "De estagiário a tech lead.", "text": "A versão longa da minha trajetória: cargos, times e o que fiz em cada um." },
+		"instagram": { "title": "Minhas fotos, como maxdecoyer.", "text": "É com esse nome que assino minha fotografia." },
+		"newTab": "Abre em uma nova aba.",
+		"visit": "Visitar {name}",
+		"stay": "Ficar aqui",
+		"close": "Fechar"
+	},
 	"index": {
 		"heroName": "gabrielmaxgb",
 		"heroRealName": "Gabriel Max",
@@ -30,6 +39,8 @@
 		"purposeEyebrow": "Por quê",
 		"purposeTitle": "Propósito",
 		"purpose": "Compartilhar o que sei faz parte do meu trabalho. Por isso ofereço mentorias gratuitas para quem está começando na tecnologia.",
+		"ctaMentorship": "Chamar no WhatsApp",
+		"mentorshipMessage": "Oi, Gabriel! Vi no seu site que você oferece mentoria gratuita e queria saber mais.",
 		"pushingEyebrow": "Agora",
 		"pushingTitle": "Atualmente em",
 		"journeyEyebrow": "Carreira",
@@ -97,70 +108,82 @@
 		"idleHint1": "o início e o fim",
 		"idleHint2": "ele tem um nome.",
 		"accessDenied": "// acesso negado",
-		"spaceToContinue": "[ espaço para continuar ]",
-		"spaceToAdvance": "[ espaço ]",
-		"slide0": [
-			"// ACCESS GRANTED",
-			"",
-			"ἐγώ εἰμι τὸ Ἄλφα καὶ τὸ Ὦ",
-			"",
-			"\"Eu sou o Alfa e o Ômega,",
-			"o que é, o que era",
-			"e o que há de vir,",
-			"o Todo-Poderoso.\"",
-			"",
-			"— Apocalipse 1:8"
+		"passages": [
+			{
+				"kicker": "// ACCESS GRANTED",
+				"aside": "ἐγώ εἰμι τὸ Ἄλφα καὶ τὸ Ὦ",
+				"verse": [
+					"“Eu sou o *Alfa* e o *Ômega*,",
+					"o que é, o que era",
+					"e o que há de vir,",
+					"o Todo-Poderoso.”"
+				],
+				"ref": "— Apocalipse 1:8"
+			},
+			{
+				"question": "mas quem é ele, afinal?",
+				"verse": [
+					"“Porque Deus amou o *mundo* de tal maneira",
+					"que deu o seu *Filho* unigênito,",
+					"para que todo aquele que nele crê",
+					"não pereça, mas tenha a vida eterna.”"
+				],
+				"ref": "— João 3:16"
+			},
+			{
+				"question": "e o que fazer com isso?",
+				"verse": [
+					"“Se confessares com a tua *boca*",
+					"que Jesus é Senhor,",
+					"e creres no teu *coração*",
+					"que Deus o *ressuscitou* dos mortos,",
+					"serás salvo.”"
+				],
+				"ref": "— Romanos 10:9"
+			},
+			{
+				"verse": [
+					"“Eu sou o *caminho*, a verdade e a vida.",
+					"Ninguém vem ao Pai",
+					"senão por mim.”"
+				],
+				"ref": "— João 14:6"
+			},
+			{
+				"verse": [
+					"“Eis que estou à porta e *bato*.",
+					"Se alguém ouvir a minha voz",
+					"e abrir a porta,",
+					"entrarei em sua casa",
+					"e cearei com ele,",
+					"e ele comigo.”"
+				],
+				"ref": "— Apocalipse 3:20"
+			},
+			{
+				"kicker": "// end of transmission",
+				"verse": [
+					"se algo aqui tocou você,",
+					"não foi coincidência.",
+					"ele está batendo à *sua porta* agora."
+				]
+			}
 		],
-		"slide1": [
-			"mas quem é ele, afinal?",
-			"",
-			"\"Porque Deus amou o mundo de tal maneira",
-			"que deu o seu Filho unigênito,",
-			"para que todo aquele que nele crê",
-			"não pereça, mas tenha a vida eterna.\"",
-			"",
-			"— João 3:16"
-		],
-		"slide2": [
-			"e o que fazer com isso?",
-			"",
-			"\"Se confessares com a tua boca",
-			"que Jesus é Senhor,",
-			"e creres no teu coração",
-			"que Deus o ressuscitou dos mortos,",
-			"serás salvo.\"",
-			"",
-			"— Romanos 10:9"
-		],
-		"slide3": [
-			"\"Eu sou o caminho, a verdade e a vida.",
-			"Ninguém vem ao Pai",
-			"senão por mim.\"",
-			"",
-			"— João 14:6"
-		],
-		"slide4": [
-			"\"Eis que estou à porta e bato.",
-			"Se alguém ouvir a minha voz",
-			"e abrir a porta,",
-			"entrarei em sua casa",
-			"e cearei com ele,",
-			"e ele comigo.\"",
-			"",
-			"— Apocalipse 3:20"
-		],
-		"slide5": [
-			"// end of transmission",
-			"",
-			"se algo aqui tocou você,",
-			"não foi coincidência.",
-			"",
-			"ele está batendo à sua porta agora."
-		],
+		"typeName": "digite o nome dele",
+		"continueKey": "[ espaço ]",
+		"continue": "continuar",
+		"continueTouch": "toque para continuar",
+		"yes": "sim",
+		"no": "não",
 		"terminalSoulStatus": "> soul: searching",
 		"terminalPong": "> PONG. latency: 0ms. sempre disponível.",
 		"terminalQuestion": "você quer aceitar a conexão?",
 		"declinedMsg": "a porta continua aberta.",
+		"reboot": "reiniciar agora",
+		"rebootTouch": "toque para reiniciar",
+		"rebootedKicker": "sistema reiniciado",
+		"rebootedUser": "> user: filho_de_deus",
+		"rebootedSoul": "> soul: found",
 		"rebootedMsg": "bem-vindo à nova criação.",
 		"rebootedVerse": "— 2 Coríntios 5:17"
 	}

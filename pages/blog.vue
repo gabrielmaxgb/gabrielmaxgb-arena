@@ -66,38 +66,44 @@ const articles = computed(() =>
 		})),
 );
 
+const page = ref<HTMLElement | null>(null);
+useEmberPath(page);
+
 useHead(() => ({
 	title: t("blog.pageTitle"),
 }));
 </script>
 
 <template>
-	<MainContainer class="gap-24 md:gap-28">
-		<MainSection compact solo :show-index="false">
-			<header class="section-header section-header--compact section-header--solo">
-				<p class="section-eyebrow">{{ $t("blog.eyebrow") }}</p>
-				<h1 class="display-title !text-[clamp(3.5rem,12vw,9rem)]">
-					{{ $t("blog.pageTitle") }}
-				</h1>
-				<p class="prose-muted mt-3 max-w-lg">
-					{{ $t("blog.subtitle") }}
-				</p>
-			</header>
-		</MainSection>
-
-		<MainSection :show-index="false">
-			<div class="editorial-list">
-				<ArticleItem
-					v-for="(article, index) in articles"
-					:key="index"
-					:index="index"
-					:url="article.url"
-					:title="article.title"
-					:read-time-minutes="article.readTimeMinutes"
-					:published-at="article.publishedAtFormatted"
-					:language="article.language"
-				/>
-			</div>
-		</MainSection>
-	</MainContainer>
+	<div ref="page">
+		<MainContainer class="gap-24 md:gap-28">
+			<MainSection compact solo :show-index="false">
+				<header class="section-header section-header--compact section-header--solo" data-ember="tangle" data-ember-fit>
+					<p class="section-eyebrow" data-enter>{{ $t("blog.eyebrow") }}</p>
+					<h1 class="display-title !text-[clamp(3.5rem,12vw,9rem)]">
+						<span class="display-title__line w-fit" data-title-line>{{ $t("blog.pageTitle") }}</span>
+					</h1>
+					<p class="prose-muted mt-3 max-w-lg" data-enter>
+						{{ $t("blog.subtitle") }}
+					</p>
+				</header>
+			</MainSection>
+	
+			<MainSection :show-index="false">
+				<div class="editorial-list" data-ember="line">
+					<ArticleItem
+						v-for="(article, index) in articles"
+						:key="index"
+						data-enter
+						:index="index"
+						:url="article.url"
+						:title="article.title"
+						:read-time-minutes="article.readTimeMinutes"
+						:published-at="article.publishedAtFormatted"
+						:language="article.language"
+					/>
+				</div>
+			</MainSection>
+		</MainContainer>
+	</div>
 </template>

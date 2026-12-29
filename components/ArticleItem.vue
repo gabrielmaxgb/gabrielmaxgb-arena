@@ -59,7 +59,7 @@ const displayIndex = computed(() =>
 		</div>
 
 		<UIcon
-			name="mdi:arrow-top-right"
+			name="site:arrow-top-right"
 			class="size-4 text-[var(--color-parchment-faint)] group-hover:text-[var(--color-accent)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300 shrink-0 mt-1"
 			aria-hidden="true"
 		/>

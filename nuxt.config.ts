@@ -1,4 +1,5 @@
 import tailwindcss from "@tailwindcss/vite";
+import { type Google, lighterFonts } from "./config/fonts";
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
@@ -11,8 +12,14 @@ export default defineNuxtConfig({
 	},
 	ssr: false,
 
+	// The ember that burns while the code downloads. It lives next to the app, and
+	// without an id Nuxt leaves it alone: portalOpen grows the page out of it.
+	spaLoadingTemplate: "./assets/ember.html",
+	experimental: { spaLoadingTemplateLocation: "body" },
+
 	app: {
 		baseURL: "/gabrielmaxgb-arena/",
+		spaLoaderAttrs: { id: "", class: "ember", "aria-hidden": "true" },
 		head: {
 			link: [
 				{
@@ -39,7 +46,8 @@ export default defineNuxtConfig({
 
 	fonts: {
 		families: [
-			{ name: "Syne", provider: "google", weights: [700, 800] },
+			// The opening waits for this one
+			{ name: "Syne", provider: "google", weights: [700, 800], preload: true },
 			{
 				name: "Newsreader",
 				provider: "google",
@@ -61,6 +69,17 @@ export default defineNuxtConfig({
 		"@nuxt/ui",
 		"@nuxtjs/i18n",
 	],
+
+	icon: {
+		// They travel with the site instead of coming from api.iconify.design
+		customCollections: [{ prefix: "site", dir: "./assets/icons" }],
+	},
+
+	hooks: {
+		"fonts:providers"(providers) {
+			providers.google = lighterFonts(providers.google as Google);
+		},
+	},
 
 	i18n: {
 		locales: [

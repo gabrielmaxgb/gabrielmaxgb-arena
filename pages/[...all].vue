@@ -1,4 +1,7 @@
 <script setup lang="ts">
+const page = ref<HTMLElement | null>(null);
+useEmberPath(page);
+
 useHead(() => ({
 	title: "404",
 }));
@@ -11,7 +14,7 @@ useHead(() => ({
 			:show-index="false"
 		>
 			<p class="section-eyebrow mb-6">404</p>
-			<h1 class="display-title !text-[clamp(3.5rem,11vw,9rem)] mb-8">
+			<h1 ref="page" data-ember="tangle" class="display-title !text-[clamp(3.5rem,11vw,9rem)] mb-8">
 				{{ $t("notFound.title") }}
 			</h1>
 			<p class="prose-muted mb-12 max-w-md">

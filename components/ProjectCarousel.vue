@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { gsap } from "~/utils/gsap";
+
 export interface ProjectItem {
 	name: string;
 	domain: string;
@@ -16,6 +18,10 @@ const root = ref<HTMLElement | null>(null);
 const viewport = ref<HTMLElement | null>(null);
 const track = ref<HTMLElement | null>(null);
 
+/** Screens are drawn by ThreeScene; without it the plain images stay. */
+const is3d = fieldReady;
+const lead = computed(() => (is3d.value ? PROJECTS_LEAD : 0));
+
 /** 0 → 1 overall scroll through the runway */
 const progress = ref(0);
 const active = ref(0);
@@ -25,6 +31,13 @@ const last = computed(() => Math.max(0, count.value - 1));
 
 function pad(n: number) {
 	return String(n).padStart(2, "0");
+}
+
+/** Each project rests in the middle for a while before the next one comes. */
+function restOnEach(position: number) {
+	const from = Math.floor(position);
+	const t = Math.min(1, Math.max(0, (position - from - 0.25) / 0.5));
+	return from + t * t * (3 - 2 * t);
 }
 
 function layoutSlides() {
@@ -38,7 +51,8 @@ function layoutSlides() {
 	const gap = 20;
 	const cardW = card.getBoundingClientRect().width || Math.min(vp.clientWidth - 48, 736);
 	const step = Math.ceil(cardW + gap);
-	const offset = Math.max(0, (vp.clientWidth - cardW) / 2);
+	// Cards are centred in their slide, so centre the slide, gap included.
+	const offset = (vp.clientWidth - step) / 2;
 	const slides = rail.querySelectorAll<HTMLElement>(".projects-scroll__slide");
 
 	slides.forEach((slide) => {
@@ -68,7 +82,8 @@ function updateFromScroll() {
 	}
 
 	const rect = el.getBoundingClientRect();
-	const total = el.offsetHeight - window.innerHeight;
+	const intro = lead.value * window.innerHeight;
+	const total = el.offsetHeight - window.innerHeight - intro;
 
 	if (total <= 0) {
 		progress.value = 0;
@@ -77,11 +92,12 @@ function updateFromScroll() {
 		return;
 	}
 
-	const raw = Math.min(1, Math.max(0, -rect.top / total));
+	const raw = Math.min(1, Math.max(0, (-rect.top - intro) / total));
 	progress.value = raw;
-	active.value = Math.min(last.value, Math.round(raw * last.value));
+	const position = restOnEach(raw * last.value);
+	active.value = Math.min(last.value, Math.round(position));
 
-	const x = offset - raw * last.value * step;
+	const x = offset - position * step;
 	rail.style.transform = `translate3d(${x}px, 0, 0)`;
 }
 
@@ -95,7 +111,56 @@ function onScrollOrResize() {
 	});
 }
 
+/** Click: the camera dives into the screen, then the project opens. */
+function enterProject(event: MouseEvent, index: number, href: string) {
+	const wantsBrowserDefault =
+		event.metaKey || event.ctrlKey || event.shiftKey || event.altKey;
+	if (!is3d.value || wantsBrowserDefault) return;
+	event.preventDefault();
+	if (field.dive.amount > 0) return;
+
+	field.dive.index = index;
+	gsap
+		.timeline({ onComplete: () => void (field.dive.index = -1) })
+		.to(field.dive, { amount: 1, duration: 0.7, ease: "power3.inOut" })
+		.call(() => {
+			const opened = window.open(href, "_blank");
+			if (opened) opened.opener = null;
+			else window.location.assign(href);
+		})
+		// Frozen while the new tab is in front, so visitors come back to this.
+		.to(field.dive, {
+			amount: 0,
+			duration: 0.8,
+			ease: "power3.inOut",
+			delay: 0.4,
+		});
+}
+
+function registerScreens() {
+	if (!is3d.value || !track.value) return;
+	const media = track.value.querySelectorAll<HTMLElement>(
+		".projects-scroll__media",
+	);
+	field.screens = Array.from(media, (el, i) => ({
+		el,
+		src: props.projects[i]!.screenshot,
+	}));
+	anchorFrame();
+}
+
+/** Cards differ in height, so the ember window fits the one in the middle. */
+function anchorFrame() {
+	const frames = track.value?.querySelectorAll<HTMLElement>(
+		".projects-scroll__frame",
+	);
+	field.frame = frames?.[active.value] ?? null;
+}
+
+watch(active, anchorFrame);
+
 onMounted(() => {
+	registerScreens();
 	document.querySelectorAll(".pin-spacer").forEach((node) => {
 		const child = node.firstElementChild;
 		if (child) node.parentNode?.insertBefore(child, node);
@@ -108,6 +173,10 @@ onMounted(() => {
 });
 
 onBeforeUnmount(() => {
+	gsap.killTweensOf(field.dive);
+	field.dive.index = -1;
+	field.dive.amount = 0;
+	field.screens = [];
 	window.removeEventListener("scroll", onScrollOrResize);
 	window.removeEventListener("resize", onScrollOrResize);
 });
@@ -117,7 +186,13 @@ onBeforeUnmount(() => {
 	<section
 		ref="root"
 		class="projects-scroll"
-		:style="{ '--projects-count': Math.max(1, count) }"
+		data-ember="interface"
+		data-ember-arrive="0.8 -0.7"
+		:class="{ 'is-3d': is3d }"
+		:style="{
+			'--projects-count': Math.max(1, count),
+			'--projects-lead': lead,
+		}"
 	>
 		<div class="projects-scroll__sticky">
 			<header class="projects-scroll__header">
@@ -140,6 +215,7 @@ onBeforeUnmount(() => {
 							rel="noopener noreferrer"
 							class="projects-scroll__card"
 							:tabindex="index === active ? 0 : -1"
+							@click="enterProject($event, index, project.href)"
 						>
 							<div class="projects-scroll__frame">
 								<div class="projects-scroll__chrome" aria-hidden="true">
@@ -156,7 +232,7 @@ onBeforeUnmount(() => {
 										width="1440"
 										height="900"
 										:loading="index === 0 ? 'eager' : 'lazy'"
-									/>
+									>
 								</div>
 							</div>
 
@@ -167,7 +243,7 @@ onBeforeUnmount(() => {
 										:src="project.logo"
 										alt=""
 										class="projects-scroll__logo"
-									/>
+									>
 									<h3 class="projects-scroll__name">{{ project.name }}</h3>
 								</div>
 								<p class="projects-scroll__desc">{{ project.description }}</p>

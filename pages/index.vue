@@ -2,7 +2,7 @@
 import p4nLogo from "~/public/p4n-logo.svg";
 import guardainLogo from "~/public/guardadin-logo.png";
 import minhaChurchLogo from "~/public/minhachurch-logo.png";
-import profileImage from "~/public/profile.png";
+import profileImage from "~/public/profile.webp";
 import p4nScreenshot from "~/public/projects/pros4noobs.png";
 import guardadinScreenshot from "~/public/projects/guardadin.png";
 import minhaChurchScreenshot from "~/public/projects/minhachurch.png";
@@ -56,20 +56,36 @@ const currentWork = computed(() => [
 
 const journeyCount = 8;
 
+/** Projects are parked for now: flip this to bring the section back. */
+const showProjects = false;
+
+/** Digits only, with country and area code: 55 61 9XXXXXXXX. */
+const WHATSAPP = "";
+const whatsappHref = computed(
+	() =>
+		`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t("index.mentorshipMessage"))}`,
+);
+/** Without a number the link goes nowhere, so visitors never see it. */
+const showWhatsapp = WHATSAPP !== "" || import.meta.dev;
+
+const page = ref<HTMLElement | null>(null);
+useHomeScenes(page);
+useEmberPath(page);
+
 function jobKey(index: number, field: "Period" | "Title" | "Description") {
 	return `index.job${index}${field}` as const;
 }
 </script>
 
 <template>
-	<div class="page-home">
+	<div ref="page" class="page-home">
 		<MainContainer class="page-home__hero-wrap">
 			<MainSection
 				class="hero-block section--silent"
 				:data-edition="$t('index.heroEdition')"
 				:show-index="false"
 			>
-				<div class="hero-block__top hero-fade">
+				<div class="hero-block__top" data-enter>
 					<p class="hero-role">
 						{{ $t("index.heroRole") }}
 					</p>
@@ -78,18 +94,18 @@ function jobKey(index: number, field: "Period" | "Title" | "Description") {
 					</p>
 				</div>
 
-				<div class="hero-block__name hero-fade hero-delay-1">
+				<div class="hero-block__name" data-ember="tangle">
 					<h1 class="display-title">
-						<span class="display-title__line">{{ $t("index.heroRealName").split(" ")[0] }}</span>
-						<span class="display-title__line display-title__line--offset">{{ $t("index.heroRealName").split(" ").slice(1).join(" ") }}</span>
+						<span class="display-title__line" data-title-line>{{ $t("index.heroRealName").split(" ")[0] }}</span>
+						<span class="display-title__line display-title__line--offset" data-title-line>{{ $t("index.heroRealName").split(" ").slice(1).join(" ") }}</span>
 					</h1>
-					<p class="hero-real-name">
+					<p class="hero-real-name" data-enter>
 						{{ $t("index.heroName") }}
 					</p>
 				</div>
 
 				<div class="hero-block__bottom">
-					<div class="hero-fade hero-delay-2">
+					<div data-enter>
 						<p class="lead-text">
 							{{ $t("index.heroHeadline") }}
 						</p>
@@ -98,7 +114,7 @@ function jobKey(index: number, field: "Period" | "Title" | "Description") {
 						</p>
 					</div>
 
-					<div class="hero-block__actions hero-fade hero-delay-4">
+					<div class="hero-block__actions" data-enter>
 						<div class="flex flex-wrap items-center gap-x-5 gap-y-4">
 							<a href="mailto:gmaxgomes@gmail.com" class="btn-primary">
 								{{ $t("index.ctaEmail") }}
@@ -137,7 +153,7 @@ function jobKey(index: number, field: "Period" | "Title" | "Description") {
 			</MainSection>
 		</MainContainer>
 
-		<!-- <ProjectCarousel :projects="projects" /> -->
+		<ProjectCarousel v-if="showProjects" :projects="projects" />
 
 		<div class="page-home__rest">
 			<MainContainer>
@@ -147,7 +163,7 @@ function jobKey(index: number, field: "Period" | "Title" | "Description") {
 					:title="$t('index.aboutTitle')"
 				>
 					<div class="about-section__layout">
-						<figure class="about-section__portrait">
+						<figure class="about-section__portrait" data-ember="outline">
 							<img
 								:src="profileImage"
 								:alt="$t('index.profileAlt')"
@@ -155,7 +171,7 @@ function jobKey(index: number, field: "Period" | "Title" | "Description") {
 								width="682"
 								height="1024"
 								loading="lazy"
-							/>
+							>
 							<figcaption class="about-section__caption meta-text">
 								Gabriel Max · Brasília
 							</figcaption>
@@ -191,9 +207,22 @@ function jobKey(index: number, field: "Period" | "Title" | "Description") {
 					:eyebrow="$t('index.purposeEyebrow')"
 					:title="$t('index.purposeTitle')"
 				>
-					<blockquote class="pull-quote">
-						{{ $t("index.purpose") }}
-					</blockquote>
+					<div data-ember="line">
+						<blockquote class="pull-quote">
+							{{ $t("index.purpose") }}
+						</blockquote>
+					</div>
+					<div v-if="showWhatsapp" class="purpose-cta">
+						<a
+							:href="whatsappHref"
+							target="_blank"
+							rel="noopener noreferrer"
+							class="btn-primary"
+						>
+							<UIcon name="site:whatsapp" class="size-4 shrink-0" />
+							{{ $t("index.ctaMentorship") }}
+						</a>
+					</div>
 				</MainSection>
 
 				<MainSection
@@ -201,7 +230,7 @@ function jobKey(index: number, field: "Period" | "Title" | "Description") {
 					:eyebrow="$t('index.pushingEyebrow')"
 					:title="$t('index.pushingTitle')"
 				>
-					<ul class="editorial-list current-list">
+					<ul class="editorial-list current-list" data-ember="line">
 						<li v-for="(item, index) in currentWork" :key="item.name">
 							<a
 								v-if="item.active"
@@ -218,7 +247,7 @@ function jobKey(index: number, field: "Period" | "Title" | "Description") {
 									{{ item.name }}
 								</span>
 								<UIcon
-									name="mdi:arrow-top-right"
+									name="site:arrow-top-right"
 									class="size-6 text-[var(--color-parchment-faint)] group-hover:text-[var(--color-accent)] transition-all shrink-0"
 								/>
 							</a>
@@ -264,7 +293,7 @@ function jobKey(index: number, field: "Period" | "Title" | "Description") {
 						<div class="journey-roles">
 							<p class="section-eyebrow mb-8">{{ $t("index.briefSummary") }}</p>
 
-							<ol class="editorial-timeline">
+							<ol class="editorial-timeline" data-ember="fuse" data-ember-arrive="0.95 0.6">
 								<li
 									v-for="i in journeyCount"
 									:key="i"
@@ -291,8 +320,8 @@ function jobKey(index: number, field: "Period" | "Title" | "Description") {
 				<section class="contact-band section--silent" aria-label="Contact">
 					<p class="section-eyebrow">contact</p>
 					<a href="mailto:gmaxgomes@gmail.com" class="contact-band__link">
-						<span>{{ $t("index.ctaEmail") }}</span>
-						<span aria-hidden="true">↗</span>
+						<span class="contact-band__label">{{ $t("index.ctaEmail") }}</span>
+						<span class="contact-band__arrow" data-ember="coal" aria-hidden="true">↗</span>
 					</a>
 					<div class="contact-band__meta meta-text">
 						<a href="mailto:gmaxgomes@gmail.com">gmaxgomes@gmail.com</a>

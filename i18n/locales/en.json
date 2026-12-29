@@ -9,6 +9,15 @@
 		"instagram": "Instagram",
 		"trip": "Hidden path"
 	},
+	"gate": {
+		"github": { "title": "My code lives here.", "text": "What I publish, commit by commit." },
+		"linkedin": { "title": "From intern to tech lead.", "text": "The long version of my path so far: roles, teams, and what I did in each one." },
+		"instagram": { "title": "My photos, as maxdecoyer.", "text": "That's the name I sign my photography with." },
+		"newTab": "Opens in a new tab.",
+		"visit": "Visit {name}",
+		"stay": "Stay here",
+		"close": "Close"
+	},
 	"index": {
 		"heroName": "gabrielmaxgb",
 		"heroRealName": "Gabriel Max",
@@ -30,6 +39,8 @@
 		"purposeEyebrow": "Why",
 		"purposeTitle": "Purpose",
 		"purpose": "Sharing what I know is part of the job. That's why I offer free mentorships for people starting out in tech.",
+		"ctaMentorship": "Message me on WhatsApp",
+		"mentorshipMessage": "Hi, Gabriel! I saw on your site that you offer free mentorship and I'd like to know more.",
 		"pushingEyebrow": "Now",
 		"pushingTitle": "Currently at",
 		"journeyEyebrow": "Career",
@@ -97,70 +108,82 @@
 		"idleHint1": "the beginning and the end",
 		"idleHint2": "he has a name.",
 		"accessDenied": "// access denied",
-		"spaceToContinue": "[ space to continue ]",
-		"spaceToAdvance": "[ space ]",
-		"slide0": [
-			"// ACCESS GRANTED",
-			"",
-			"ἐγώ εἰμι τὸ Ἄλφα καὶ τὸ Ὦ",
-			"",
-			"\"I am the Alpha and the Omega,",
-			"who is and who was",
-			"and who is to come,",
-			"the Almighty.\"",
-			"",
-			"— Revelation 1:8"
+		"passages": [
+			{
+				"kicker": "// ACCESS GRANTED",
+				"aside": "ἐγώ εἰμι τὸ Ἄλφα καὶ τὸ Ὦ",
+				"verse": [
+					"“I am the *Alpha* and the *Omega*,",
+					"who is and who was",
+					"and who is to come,",
+					"the Almighty.”"
+				],
+				"ref": "— Revelation 1:8"
+			},
+			{
+				"question": "but who is he, exactly?",
+				"verse": [
+					"“For God so loved the *world*",
+					"that he gave his one and only *Son*,",
+					"that whoever believes in him",
+					"shall not perish but have eternal life.”"
+				],
+				"ref": "— John 3:16"
+			},
+			{
+				"question": "so what do you do with this?",
+				"verse": [
+					"“If you declare with your *mouth*,",
+					"‘Jesus is Lord,’",
+					"and believe in your *heart*",
+					"that God *raised him* from the dead,",
+					"you will be saved.”"
+				],
+				"ref": "— Romans 10:9"
+			},
+			{
+				"verse": [
+					"“I am the *way* and the truth and the life.",
+					"No one comes to the Father",
+					"except through me.”"
+				],
+				"ref": "— John 14:6"
+			},
+			{
+				"verse": [
+					"“Here I am! I stand at the door and *knock*.",
+					"If anyone hears my voice",
+					"and opens the door,",
+					"I will come in",
+					"and eat with that person,",
+					"and they with me.”"
+				],
+				"ref": "— Revelation 3:20"
+			},
+			{
+				"kicker": "// end of transmission",
+				"verse": [
+					"if something here moved you,",
+					"it wasn’t a coincidence.",
+					"he’s knocking at *your door* right now."
+				]
+			}
 		],
-		"slide1": [
-			"but who is he, exactly?",
-			"",
-			"\"For God so loved the world",
-			"that he gave his one and only Son,",
-			"that whoever believes in him",
-			"shall not perish but have eternal life.\"",
-			"",
-			"— John 3:16"
-		],
-		"slide2": [
-			"so what do you do with this?",
-			"",
-			"\"If you declare with your mouth,",
-			"'Jesus is Lord,'",
-			"and believe in your heart",
-			"that God raised him from the dead,",
-			"you will be saved.\"",
-			"",
-			"— Romans 10:9"
-		],
-		"slide3": [
-			"\"I am the way and the truth and the life.",
-			"No one comes to the Father",
-			"except through me.\"",
-			"",
-			"— John 14:6"
-		],
-		"slide4": [
-			"\"Here I am! I stand at the door and knock.",
-			"If anyone hears my voice",
-			"and opens the door,",
-			"I will come in",
-			"and eat with that person,",
-			"and they with me.\"",
-			"",
-			"— Revelation 3:20"
-		],
-		"slide5": [
-			"// end of transmission",
-			"",
-			"if something here moved you,",
-			"it wasn't a coincidence.",
-			"",
-			"he's knocking at your door right now."
-		],
+		"typeName": "type his name",
+		"continueKey": "[ space ]",
+		"continue": "continue",
+		"continueTouch": "tap to continue",
+		"yes": "yes",
+		"no": "no",
 		"terminalSoulStatus": "> soul: searching",
 		"terminalPong": "> PONG. latency: 0ms. always available.",
 		"terminalQuestion": "do you want to accept the connection?",
 		"declinedMsg": "the door remains open.",
+		"reboot": "reboot now",
+		"rebootTouch": "tap to reboot",
+		"rebootedKicker": "system rebooted",
+		"rebootedUser": "> user: child_of_god",
+		"rebootedSoul": "> soul: found",
 		"rebootedMsg": "welcome to the new creation.",
 		"rebootedVerse": "— 2 Corinthians 5:17"
 	}

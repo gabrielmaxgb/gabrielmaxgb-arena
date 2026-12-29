@@ -7,6 +7,9 @@
 			<TopNavigationBar />
 			<slot />
 		</div>
+		<LinkGate />
+		<PagePortal />
+		<CursorSpell />
 		<CustomCursor />
 	</ClientOnly>
 </template>
